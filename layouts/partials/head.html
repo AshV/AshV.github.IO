@@ -93,9 +93,9 @@
 {{- /* SEO: Description – page excerpt > page summary > site description */ -}}
 {{- $description := .Site.Params.description -}}
 {{- if .Params.excerpt -}}
-  {{- $description = .Params.excerpt -}}
+{{- $description = .Params.excerpt -}}
 {{- else if .IsPage -}}
-  {{- $description = .Summary | plainify | truncate 160 -}}
+{{- $description = .Summary | plainify | truncate 160 -}}
 {{- end -}}
 <meta name="description" content="{{ $description }}">
 
@@ -106,14 +106,14 @@
 <meta property="og:site_name" content="{{ .Site.Title }}">
 {{- if .IsPage -}}
 <meta property="og:type" content="article">
-<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+<meta property="article:published_time" content="{{ .Date.Format " 2006-01-02T15:04:05Z07:00" }}">
 {{- else -}}
 <meta property="og:type" content="website">
 {{- end -}}
 {{- if .Params.image -}}
 <meta property="og:image" content="{{ .Params.image }}">
 {{- else if .IsHome -}}
-<meta property="og:image" content="{{ "images/logo.png" | absURL }}">
+<meta property="og:image" content="{{ " images/logo.png" | absURL }}">
 {{- end -}}
 
 {{- /* SEO: Twitter Card */ -}}
@@ -123,7 +123,7 @@
 {{- if .Params.image -}}
 <meta name="twitter:image" content="{{ .Params.image }}">
 {{- else if .IsHome -}}
-<meta name="twitter:image" content="{{ "images/logo.png" | absURL }}">
+<meta name="twitter:image" content="{{ " images/logo.png" | absURL }}">
 {{- end -}}
 <!-- ═══════════════════════════════════════════════════════════════════════════
      Device Capability Detection — runs synchronously before first paint.
@@ -131,14 +131,14 @@
      No external dependencies. ~600 bytes unminified.
      ═══════════════════════════════════════════════════════════════════════════ -->
 <script>
-(function () {
+  (function () {
     var h = document.documentElement;
 
     // ── Motion / transparency preference ─────────────────────────────────────
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-        h.classList.add('cap-reduced-motion');
+      h.classList.add('cap-reduced-motion');
     if (window.matchMedia('(prefers-reduced-transparency: reduce)').matches)
-        h.classList.add('cap-reduced-transparency');
+      h.classList.add('cap-reduced-transparency');
 
     // ── Pointer type  (fine = mouse, coarse = touch/stylus) ──────────────────
     var hasFinePointer = window.matchMedia('(pointer: fine)').matches;
@@ -146,43 +146,43 @@
 
     // ── Hover capability ──────────────────────────────────────────────────────
     if (!window.matchMedia('(hover: hover)').matches)
-        h.classList.add('cap-no-hover');
+      h.classList.add('cap-no-hover');
 
     // ── Screen DPR (low = likely older / budget hardware) ────────────────────
     if ((window.devicePixelRatio || 1) < 1.5)
-        h.classList.add('cap-low-dpr');
+      h.classList.add('cap-low-dpr');
 
     // ── CPU cores  ────────────────────────────────────────────────────────────
     if ((navigator.hardwareConcurrency || 2) <= 2)
-        h.classList.add('cap-low-cpu');
+      h.classList.add('cap-low-cpu');
 
     // ── RAM  (Chrome / Edge only — ~85 % coverage) ───────────────────────────
     if (navigator.deviceMemory && navigator.deviceMemory < 2)
-        h.classList.add('cap-low-memory');
+      h.classList.add('cap-low-memory');
 
     // ── Network speed  (Chrome / Edge only) ──────────────────────────────────
     var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
     if (conn && (conn.saveData || conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g'))
-        h.classList.add('cap-slow-connection');
+      h.classList.add('cap-slow-connection');
 
     // ── Battery — async, applied after load (won't block first paint) ────────
     if ('getBattery' in navigator) {
-        navigator.getBattery().then(function (b) {
-            if (!b.charging && b.level < 0.20)
-                h.classList.add('cap-low-battery');
-        });
+      navigator.getBattery().then(function (b) {
+        if (!b.charging && b.level < 0.20)
+          h.classList.add('cap-low-battery');
+      });
     }
-})();
+  })();
 </script>
 
 <!-- Tailwind CSS via CDN -->
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
-        theme: {
-            extend: {
-                colors: {
-                    glassBorder: 'rgba(255, 255, 255, 0.1)',
+  <script data-cfasync="false" src="https://cdn.tailwindcss.com"></script>
+<script data-cfasync="false">
+  tailwind.config = {
+    theme: {
+    extend: {
+    colors: {
+    glassBorder: 'rgba(255, 255, 255, 0.1)',
                 }
             }
         }
@@ -191,6 +191,20 @@
 <!-- Google Fonts -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <!-- Lucide Icons -->
-<script src="https://unpkg.com/lucide@latest"></script>
+<script data-cfasync="false" src="https://unpkg.com/lucide@latest"></script>
 <!-- Custom CSS -->
-<link rel="stylesheet" href="{{ "src/css/style.css" | absURL }}">
+<link rel="stylesheet" href="{{ " src/css/style.css" | absURL }}">
+<noscript>
+  <style>
+    .reveal-on-scroll {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    body.theme-void {
+      --bg-color-main: #0B1120 !important;
+      --text-main: #F8FAFC !important;
+      --text-muted: #94A3B8 !important;
+    }
+  </style>
+</noscript>

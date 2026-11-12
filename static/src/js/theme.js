@@ -41,7 +41,7 @@ function applyTheme() {
     // --- Query-string override: ?theme=dusk ---
     const params = new URLSearchParams(window.location.search);
     const requested = params.get('theme');
-    
+
     // Pick a random theme on every page load
     // Avoid repeating the same theme back-to-back
     const last = sessionStorage.getItem('last-theme');
@@ -49,20 +49,16 @@ function applyTheme() {
     if (pool.length === 0) pool = ALL_THEMES; // safety fallback
 
     let chosen = pool[Math.floor(Math.random() * pool.length)];
-    
+
     if (requested && ALL_THEMES.includes('theme-' + requested)) {
         chosen = 'theme-' + requested;
     }
-    
+
     sessionStorage.setItem('last-theme', chosen);
-    
-    // Delay theme application to allow base 'theme-void' to render first
-    // This creates a beautiful fade-in effect on every page load
-    setTimeout(() => {
-        body.classList.remove('theme-void', ...ALL_THEMES);
-        body.classList.add(chosen);
-        console.log("Current theme applied:", chosen);
-    }, 150);
+
+    body.classList.remove('theme-void', ...ALL_THEMES);
+    body.classList.add(chosen);
+    console.log("Current theme applied:", chosen);
 }
 
 function initAmbientBackground() {

@@ -4,11 +4,11 @@ export function initGlassEffects() {
     // Read capability classes stamped on <html> before first paint
     // by the inline detection script in head.html.
     const caps = document.documentElement.classList;
-    const hasHover   = !caps.contains('cap-no-hover');
-    const lowCPU     = caps.contains('cap-low-cpu');
-    const lowMemory  = caps.contains('cap-low-memory');
-    const reduced    = caps.contains('cap-reduced-motion');
-    const slowConn   = caps.contains('cap-slow-connection');
+    const hasHover = !caps.contains('cap-no-hover');
+    const lowCPU = caps.contains('cap-low-cpu');
+    const lowMemory = caps.contains('cap-low-memory');
+    const reduced = caps.contains('cap-reduced-motion');
+    const slowConn = caps.contains('cap-slow-connection');
     const lowBattery = caps.contains('cap-low-battery');
 
     // Spotlight: lightweight, always safe
@@ -51,12 +51,12 @@ function initSpotlight() {
 
 function initTilt() {
     const MAX_ROTATE = 18; // ±18° — dramatic, iOS-springboard feel
-    const ENTRY_MS   = 220; // duration of the smooth pop-in transition
+    const ENTRY_MS = 220; // duration of the smooth pop-in transition
     const cards = document.querySelectorAll('.tilt-card');
 
     cards.forEach(card => {
         let entryTimer = null;
-        let tracking   = false; // true once entry animation has settled
+        let tracking = false; // true once entry animation has settled
 
         card.addEventListener('mouseenter', (e) => {
             // Stop idle CSS animation
@@ -69,11 +69,11 @@ function initTilt() {
                 `box-shadow ${ENTRY_MS}ms ease`;
 
             // Seed the initial tilt from cursor position immediately
-            const rect   = card.getBoundingClientRect();
-            const nx     = ((e.clientX - rect.left)  / rect.width  - 0.5) * 2;
-            const ny     = ((e.clientY - rect.top)   / rect.height - 0.5) * 2;
+            const rect = card.getBoundingClientRect();
+            const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+            const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
             const rotateX = ny * -MAX_ROTATE;
-            const rotateY = nx *  MAX_ROTATE;
+            const rotateY = nx * MAX_ROTATE;
 
             card.style.setProperty('--tilt-x', rotateX.toFixed(2));
             card.style.setProperty('--tilt-y', rotateY.toFixed(2));
@@ -93,11 +93,11 @@ function initTilt() {
         card.addEventListener('mousemove', (e) => {
             if (!tracking) return; // still in entry animation — don't fight it
 
-            const rect    = card.getBoundingClientRect();
-            const nx      = ((e.clientX - rect.left)  / rect.width  - 0.5) * 2;
-            const ny      = ((e.clientY - rect.top)   / rect.height - 0.5) * 2;
+            const rect = card.getBoundingClientRect();
+            const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+            const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
             const rotateX = ny * -MAX_ROTATE;
-            const rotateY = nx *  MAX_ROTATE;
+            const rotateY = nx * MAX_ROTATE;
 
             card.style.setProperty('--tilt-x', rotateX.toFixed(2));
             card.style.setProperty('--tilt-y', rotateY.toFixed(2));
@@ -121,9 +121,9 @@ function initTilt() {
             // Hand CSS animation back after exit settles
             setTimeout(() => {
                 if (!card.matches(':hover')) {
-                    card.style.transform  = '';
+                    card.style.transform = '';
                     card.style.transition = '';
-                    card.style.animation  = '';
+                    card.style.animation = '';
                 }
             }, 600);
         });
@@ -140,28 +140,28 @@ function initMobileScrollEffects() {
         cards.forEach(card => {
             const rect = card.getBoundingClientRect();
             if (rect.top <= viewportHeight && rect.bottom >= 0) {
-                const cardCenterY     = rect.top + (rect.height / 2);
+                const cardCenterY = rect.top + (rect.height / 2);
                 const viewportCenterY = viewportHeight / 2;
-                const distanceRatio   = (cardCenterY - viewportCenterY) / viewportCenterY;
+                const distanceRatio = (cardCenterY - viewportCenterY) / viewportCenterY;
 
                 if (Math.abs(distanceRatio) < 0.6) {
                     const rotateX = distanceRatio * -18;
-                    const rotateY = distanceRatio *   6;
+                    const rotateY = distanceRatio * 6;
 
-                    card.style.setProperty('--mouse-x', `${rect.width  / 2}px`);
+                    card.style.setProperty('--mouse-x', `${rect.width / 2}px`);
                     card.style.setProperty('--mouse-y', `${rect.height / 2}px`);
                     card.classList.add('mobile-active-tilt');
 
-                    card.style.transform  = `perspective(1200px) translateY(-8px) scale3d(1.04, 1.04, 1.04) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                    card.style.transform = `perspective(1200px) translateY(-8px) scale3d(1.04, 1.04, 1.04) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
                     card.style.transition = 'transform 0.1s ease-out';
-                    card.style.boxShadow  = '0 20px 40px rgba(0,0,0,0.35), 0 10px 20px rgba(0,0,0,0.25)';
-                    card.style.zIndex     = '10';
+                    card.style.boxShadow = '0 20px 40px rgba(0,0,0,0.35), 0 10px 20px rgba(0,0,0,0.25)';
+                    card.style.zIndex = '10';
                 } else {
                     card.classList.remove('mobile-active-tilt');
-                    card.style.transform  = `perspective(1200px) translateY(0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg)`;
+                    card.style.transform = `perspective(1200px) translateY(0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg)`;
                     card.style.transition = 'transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1)';
-                    card.style.boxShadow  = '';
-                    card.style.zIndex     = '';
+                    card.style.boxShadow = '';
+                    card.style.zIndex = '';
                 }
             }
         });
@@ -172,6 +172,12 @@ function initMobileScrollEffects() {
 }
 
 function initScrollReveal() {
+    const revealElements = document.querySelectorAll('.reveal-on-scroll');
+    if (!('IntersectionObserver' in window)) {
+        revealElements.forEach(el => el.classList.add('reveal-visible'));
+        return;
+    }
+
     const observer = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -181,7 +187,7 @@ function initScrollReveal() {
         });
     }, { root: null, rootMargin: '0px', threshold: 0.15 });
 
-    document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+    revealElements.forEach(el => observer.observe(el));
 }
 
 function initReadingProgress() {
@@ -190,7 +196,7 @@ function initReadingProgress() {
 
     window.addEventListener('scroll', () => {
         const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-        const height    = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
         if (height > 0) {
             progressBar.style.width = ((winScroll / height) * 100) + '%';
         }
@@ -203,9 +209,9 @@ function initHeroParallax() {
     if (!hero) return;
 
     window.addEventListener('scroll', () => {
-        const scrollY   = window.scrollY;
+        const scrollY = window.scrollY;
         const maxScroll = 300; // px of scroll that maps to full tilt range
-        const maxTilt   = 6;   // degrees
+        const maxTilt = 6;   // degrees
         const tilt = Math.min(scrollY / maxScroll * maxTilt, maxTilt);
         hero.style.setProperty('--hero-rx', `${tilt}deg`);
     }, { passive: true });
@@ -225,13 +231,13 @@ function initBlobParallax() {
         ticking = true;
 
         requestAnimationFrame(() => {
-            const cx = window.innerWidth  / 2;
+            const cx = window.innerWidth / 2;
             const cy = window.innerHeight / 2;
             const dx = e.clientX - cx;
             const dy = e.clientY - cy;
 
             blobs.forEach((blob, i) => {
-                const d  = depths[i] ?? 0.01;
+                const d = depths[i] ?? 0.01;
                 const tx = (dx * d).toFixed(1);
                 const ty = (dy * d).toFixed(1);
                 blob.style.setProperty('--blob-tx', `${tx}px`);

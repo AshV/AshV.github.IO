@@ -3,20 +3,26 @@ import { initGlassEffects } from './glassEffects.js';
 import { initSearch } from './search.js';
 
 // Initialize App
-document.addEventListener('DOMContentLoaded', () => {
+    function init() {
+        // 1. Setup Theme & Environment
+        initTheme();
 
-    // 1. Setup Theme & Environment
-    initTheme();
+        // 2. Initialize Interactive Effects
+        initGlassEffects();
 
-    // 2. Initialize Interactive Effects
-    initGlassEffects();
+        // 3. Initialize Search
+        initSearch();
 
-    // 3. Initialize Search
-    initSearch();
+        // 4. Initialize Lucide Icons
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+}
 
-    // 4. Initialize Lucide Icons
-    if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-    }
-});
+// Safely execute whether DOM is still loading or already parsed
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+} else {
+    init();
+}
 

@@ -1,10 +1,11 @@
 {{- if .Params.redirectUrl -}}
 {{- $description := .Site.Params.description -}}
 {{- if .Params.excerpt -}}
-  {{- $description = .Params.excerpt -}}
+{{- $description = .Params.excerpt -}}
 {{- end -}}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,38 +32,52 @@
     <meta name="twitter:image" content="{{ .Params.image }}">
     {{- end }}
 </head>
+
 <body>
     <p>Redirecting to <a href="{{ .Params.redirectUrl }}">{{ .Title }}</a>...</p>
 </body>
+
 </html>
 {{- else -}}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-{{ partial "head.html" . }}
+    {{ partial "head.html" . }}
 </head>
-<body class="bg-[var(--bg-color-main)] text-[var(--text-main)] antialiased transition-colors duration-1000 font-sans theme-void min-h-screen relative overflow-x-hidden">
-    <!-- Ambient Background Layer -->
-    <div id="ambient-bg" class="fixed inset-0 z-0 overflow-hidden pointer-events-none transition-colors duration-1000 bg-[var(--bg-color-main)] opacity-70">
-        <!-- Blobs -->
-        <div class="blob absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full mix-blend-screen opacity-60 filter blur-[80px] bg-[var(--blob-1)] animate-blob"></div>
-        <div class="blob absolute top-[40%] right-[-10%] w-[40vw] h-[40vw] rounded-full mix-blend-screen opacity-50 filter blur-[100px] bg-[var(--blob-2)] animate-blob animation-delay-2000"></div>
-        <div class="blob absolute bottom-[-20%] left-[20%] w-[45vw] h-[45vw] rounded-full mix-blend-screen opacity-60 filter blur-[90px] bg-[var(--blob-3)] animate-blob animation-delay-4000"></div>
-    </div>
-    
-    <!-- Main Content -->
-    {{ block "main" . }}{{ end }}
+
+
+    <body
+        class="bg-[var(--bg-color-main)] text-[var(--text-main)] antialiased transition-colors duration-1000 font-sans min-h-screen relative overflow-x-hidden">
+        <!-- Ambient Background Layer -->
+        <div id="ambient-bg"
+            class="fixed inset-0 z-0 overflow-hidden pointer-events-none transition-colors duration-1000 bg-[var(--bg-color-main)] opacity-70">
+            <!-- Blobs -->
+            <div
+                class="blob absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full mix-blend-screen opacity-60 filter blur-[80px] bg-[var(--blob-1)] animate-blob">
+            </div>
+            <div
+                class="blob absolute top-[40%] right-[-10%] w-[40vw] h-[40vw] rounded-full mix-blend-screen opacity-50 filter blur-[100px] bg-[var(--blob-2)] animate-blob animation-delay-2000">
+            </div>
+            <div
+                class="blob absolute bottom-[-20%] left-[20%] w-[45vw] h-[45vw] rounded-full mix-blend-screen opacity-60 filter blur-[90px] bg-[var(--blob-3)] animate-blob animation-delay-4000">
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        {{ block "main" . }}{{ end }}
 
 
 
-    <!-- Essential Scripts -->
-    <script type="module" src="{{ "src/js/main.js" | absURL }}"></script>
-    <script>
+        <!-- Essential Scripts -->
+            <script data-cfasync="false" type="module" src="{{ " src /js / main.js" | absURL }}" ></script>
+        <script data-cfasync="false">
         // Ensure Lucide icons initialize
         if (typeof lucide !== 'undefined') {
-            lucide.createIcons();
-        }
-    </script>
-</body>
+                lucide.createIcons();
+            }
+        </script>
+    </body>
+
 </html>
 {{- end -}}
