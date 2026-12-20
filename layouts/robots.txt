@@ -7,4 +7,3 @@ Sitemap: {{ "webapi-tester/sitemap.xml" | absURL }}
 Sitemap: {{ "xsv-editor/sitemap.xml" | absURL }}
 Sitemap: {{ "markdown-reader/sitemap.xml" | absURL }}
 Sitemap: {{ "FetchXmlTester/sitemap.xml" | absURL }}
-Sitemap: https://gyankosh.app/sitemap-index.xml
