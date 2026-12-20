@@ -403,12 +403,6 @@
                 a.style.textDecoration = 'none';
                 a.style.animationDelay = (idx * 0.1) + 's';
 
-                // Tag badges in top-right corner of image
-                var tags = (s.keywords && s.keywords.length > 0) ? s.keywords.slice(0, 2) : ['Tool'];
-                var tagsHtml = tags.map(function(t) {
-                    return '<span class="tag px-2.5 py-0.5 text-[10px] md:text-xs font-medium rounded-full bg-[var(--glass-bg)] border border-[var(--glass-border)] backdrop-blur-md transition-opacity duration-300 group-hover:opacity-0 capitalize">' + t + '</span>';
-                }).join('');
-
                 // Image element with smooth hover scale
                 var imgHtml = s.image
                     ? '<img src="' + s.image + '" alt="' + s.title + '" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" loading="eager">'
@@ -418,9 +412,6 @@
                     '<div class="h-36 sm:h-40 md:h-44 overflow-hidden relative border-b border-[var(--glass-border)]">' +
                         '<div class="absolute inset-0 bg-black/20 z-10 group-hover:bg-transparent transition-colors duration-500"></div>' +
                         imgHtml +
-                        '<div class="absolute top-3 right-3 z-30 flex gap-1.5">' +
-                            tagsHtml +
-                        '</div>' +
                     '</div>' +
                     '<div class="p-4 md:p-5 flex-1 flex flex-col justify-center tilt-content text-left">' +
                         '<h3 class="text-base md:text-lg font-semibold leading-snug text-[var(--text-main)] transition-all group-hover:text-shadow-sm group-hover:text-[var(--blob-1)]">' +
