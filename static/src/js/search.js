@@ -96,6 +96,7 @@ export function initSearch() {
 
             if (isMatch) {
                 card.classList.remove('hidden');
+                card.classList.add('reveal-visible');
                 card.style.display = 'flex';
                 matchCount++;
             } else {

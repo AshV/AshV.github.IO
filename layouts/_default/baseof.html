@@ -55,15 +55,9 @@
         <div id="ambient-bg"
             class="fixed inset-0 z-0 overflow-hidden pointer-events-none transition-colors duration-1000 bg-[var(--bg-color-main)] opacity-70">
             <!-- Blobs -->
-            <div
-                class="blob absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full mix-blend-screen opacity-60 filter blur-[80px] bg-[var(--blob-1)] animate-blob">
-            </div>
-            <div
-                class="blob absolute top-[40%] right-[-10%] w-[40vw] h-[40vw] rounded-full mix-blend-screen opacity-50 filter blur-[100px] bg-[var(--blob-2)] animate-blob animation-delay-2000">
-            </div>
-            <div
-                class="blob absolute bottom-[-20%] left-[20%] w-[45vw] h-[45vw] rounded-full mix-blend-screen opacity-60 filter blur-[90px] bg-[var(--blob-3)] animate-blob animation-delay-4000">
-            </div>
+            <div class="ambient-blob mix-blend-screen"></div>
+            <div class="ambient-blob mix-blend-screen"></div>
+            <div class="ambient-blob mix-blend-screen"></div>
         </div>
 
         <!-- Main Content -->
@@ -73,12 +67,6 @@
 
         <!-- Essential Scripts -->
         <script data-cfasync="false" type="module" src="{{ "src/js/main.js" | absURL }}"></script>
-        <script data-cfasync="false">
-        // Ensure Lucide icons initialize
-        if (typeof lucide !== 'undefined') {
-                lucide.createIcons();
-            }
-        </script>
     </body>
 
 </html>

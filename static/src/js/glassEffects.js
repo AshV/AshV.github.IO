@@ -11,8 +11,8 @@ export function initGlassEffects() {
     const slowConn = caps.contains('cap-slow-connection');
     const lowBattery = caps.contains('cap-low-battery');
 
-    // Spotlight: lightweight, always safe
-    initSpotlight();
+    // Spotlight: only meaningful with hover; skip on touch devices
+    if (hasHover) initSpotlight();
 
     // 3D tilt: only meaningful with a real pointer; skip on reduced-motion
     if (hasHover && !reduced) initTilt();
@@ -35,18 +35,28 @@ export function initGlassEffects() {
 
 
 function initSpotlight() {
-    // Add spotlight to all glass panels
-    document.addEventListener('mousemove', (e) => {
-        const spotlights = document.querySelectorAll('.glass-spotlight');
-        spotlights.forEach(el => {
-            const rect = el.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
+    const spotlights = document.querySelectorAll('.glass-spotlight');
+    if (!spotlights.length) return;
 
-            el.style.setProperty('--mouse-x', `${x}px`);
-            el.style.setProperty('--mouse-y', `${y}px`);
+    let ticking = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+        lastX = e.clientX;
+        lastY = e.clientY;
+        if (ticking) return;
+        ticking = true;
+
+        requestAnimationFrame(() => {
+            spotlights.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                el.style.setProperty('--mouse-x', `${lastX - rect.left}px`);
+                el.style.setProperty('--mouse-y', `${lastY - rect.top}px`);
+            });
+            ticking = false;
         });
-    });
+    }, { passive: true });
 }
 
 function initTilt() {

@@ -7,7 +7,6 @@
 <!-- Favicons -->
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="shortcut icon" href="/favicon.ico">
 
 
@@ -164,24 +163,11 @@
   })();
 </script>
 
-<!-- Tailwind CSS via CDN -->
-  <script data-cfasync="false" src="https://cdn.tailwindcss.com"></script>
-<script data-cfasync="false">
-  tailwind.config = {
-    theme: {
-    extend: {
-    colors: {
-    glassBorder: 'rgba(255, 255, 255, 0.1)',
-                }
-            }
-        }
-    }
-</script>
 <!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<!-- Lucide Icons -->
-<script data-cfasync="false" src="https://unpkg.com/lucide@latest"></script>
-<!-- Custom CSS -->
+<!-- Custom CSS (Tailwind pre-compiled) -->
 <link rel="stylesheet" href="{{ "src/css/style.css" | absURL }}">
 <noscript>
   <style>

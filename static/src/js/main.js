@@ -3,20 +3,15 @@ import { initGlassEffects } from './glassEffects.js';
 import { initSearch } from './search.js';
 
 // Initialize App
-    function init() {
-        // 1. Setup Theme & Environment
-        initTheme();
+function init() {
+    // 1. Setup Theme & Environment
+    initTheme();
 
-        // 2. Initialize Interactive Effects
-        initGlassEffects();
+    // 2. Initialize Interactive Effects
+    initGlassEffects();
 
-        // 3. Initialize Search
-        initSearch();
-
-        // 4. Initialize Lucide Icons
-        if (typeof lucide !== 'undefined') {
-            lucide.createIcons();
-        }
+    // 3. Initialize Search
+    initSearch();
 }
 
 // Safely execute whether DOM is still loading or already parsed

@@ -1,0 +1,715 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    /* Default Theme (Dark / Night) */
+    --bg-color-main: #0B1120;
+    --bg-color-accent: #1E293B;
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-highlight: rgba(255, 255, 255, 0.15);
+
+    /* Blob Colors */
+    --blob-1: #38BDF8;
+    /* Light Blue */
+    --blob-2: #818CF8;
+    /* Indigo */
+    --blob-3: #C084FC;
+    /* Purple */
+}
+
+/* Custom Text Selection */
+::selection {
+    background: var(--glass-highlight);
+    color: var(--text-main);
+    text-shadow: 0 0 8px rgba(255,255,255,0.3);
+}
+
+/* Custom Glass Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-color-main);
+    transition: background 1.5s ease;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 10px;
+    border: 2px solid var(--bg-color-main);
+    transition: background 1.5s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--glass-highlight);
+}
+
+/* ============================================================
+   Time-based themes — 8 × 3-hour windows (JS toggles class)
+   ============================================================ */
+
+/* 00:00 – 02:59  Midnight — deep indigo/black */
+body.theme-midnight {
+    --bg-color-main: #060818;
+    --bg-color-accent: #0F1535;
+    --text-main: #E2E8F0;
+    --text-muted: #7986A8;
+    --glass-bg: rgba(255, 255, 255, 0.04);
+    --glass-border: rgba(255, 255, 255, 0.07);
+    --glass-highlight: rgba(255, 255, 255, 0.11);
+    --blob-1: #312E81;
+    --blob-2: #1E1B4B;
+    --blob-3: #4338CA;
+}
+
+/* 03:00 – 05:59  Pre-Dawn — navy with cool purple hints */
+body.theme-predawn {
+    --bg-color-main: #0D1B2A;
+    --bg-color-accent: #1A2744;
+    --text-main: #CBD5E1;
+    --text-muted: #6B7280;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.09);
+    --glass-highlight: rgba(255, 255, 255, 0.13);
+    --blob-1: #1E3A5F;
+    --blob-2: #2D1B69;
+    --blob-3: #0E4D8C;
+}
+
+/* Sunrise — Crimson Dawn: near-black with deep rose/ember drama */
+body.theme-sunrise {
+    --bg-color-main: #110207;
+    --bg-color-accent: #1E0410;
+    --text-main: #FFF1F2;
+    --text-muted: #FDA4AF;
+    --glass-bg: rgba(244, 63, 94, 0.06);
+    --glass-border: rgba(251, 113, 133, 0.15);
+    --glass-highlight: rgba(253, 164, 175, 0.22);
+    --blob-1: #BE123C;
+    --blob-2: #EA580C;
+    --blob-3: #F43F5E;
+}
+
+/* Morning — Sapphire Dawn: deep royal blue with electric cobalt */
+body.theme-morning {
+    --bg-color-main: #040D22;
+    --bg-color-accent: #081840;
+    --text-main: #EFF6FF;
+    --text-muted: #93C5FD;
+    --glass-bg: rgba(59, 130, 246, 0.06);
+    --glass-border: rgba(96, 165, 250, 0.15);
+    --glass-highlight: rgba(147, 197, 253, 0.22);
+    --blob-1: #1D4ED8;
+    --blob-2: #4F46E5;
+    --blob-3: #3B82F6;
+}
+
+/* Noon — Abyssal Teal: dark tropical deep-water vibes */
+body.theme-noon {
+    --bg-color-main: #011918;
+    --bg-color-accent: #022B28;
+    --text-main: #CCFBF1;
+    --text-muted: #5EEAD4;
+    --glass-bg: rgba(20, 184, 166, 0.06);
+    --glass-border: rgba(45, 212, 191, 0.14);
+    --glass-highlight: rgba(94, 234, 212, 0.20);
+    --blob-1: #0F766E;
+    --blob-2: #0891B2;
+    --blob-3: #14B8A6;
+}
+
+/* Golden — Burnished Gold: dark obsidian with molten amber */
+body.theme-golden {
+    --bg-color-main: #0C0700;
+    --bg-color-accent: #1A0E00;
+    --text-main: #FEFCE8;
+    --text-muted: #FCD34D;
+    --glass-bg: rgba(217, 119, 6, 0.07);
+    --glass-border: rgba(245, 158, 11, 0.16);
+    --glass-highlight: rgba(252, 211, 77, 0.24);
+    --blob-1: #B45309;
+    --blob-2: #D97706;
+    --blob-3: #CA8A04;
+}
+
+/* 18:00 – 20:59  Dusk — deep purple/magenta twilight */
+body.theme-dusk {
+    --bg-color-main: #1E0A2E;
+    --bg-color-accent: #2D1048;
+    --text-main: #F5D0FE;
+    --text-muted: #C084FC;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(200, 100, 255, 0.15);
+    --glass-highlight: rgba(220, 140, 255, 0.20);
+    --blob-1: #A855F7;
+    --blob-2: #EC4899;
+    --blob-3: #F97316;
+}
+
+/* 21:00 – 23:59  Late Night — dark teal/blue */
+body.theme-late-night {
+    --bg-color-main: #071520;
+    --bg-color-accent: #0F2535;
+    --text-main: #E0F2FE;
+    --text-muted: #4A90A4;
+    --glass-bg: rgba(255, 255, 255, 0.04);
+    --glass-border: rgba(100, 200, 255, 0.10);
+    --glass-highlight: rgba(120, 210, 255, 0.15);
+    --blob-1: #0EA5E9;
+    --blob-2: #6366F1;
+    --blob-3: #06B6D4;
+}
+
+/* ── 6 Additional Themes ──────────────────────────────────── */
+
+/* Forest — lush deep greens */
+body.theme-forest {
+    --bg-color-main: #071A0B;
+    --bg-color-accent: #0F2914;
+    --text-main: #D1FAE5;
+    --text-muted: #6EE7B7;
+    --glass-bg: rgba(255, 255, 255, 0.04);
+    --glass-border: rgba(110, 231, 183, 0.12);
+    --glass-highlight: rgba(167, 243, 208, 0.18);
+    --blob-1: #065F46;
+    --blob-2: #34D399;
+    --blob-3: #16A34A;
+}
+
+/* Ocean — deep-sea blues */
+body.theme-ocean {
+    --bg-color-main: #020C1B;
+    --bg-color-accent: #051C36;
+    --text-main: #E0F2FE;
+    --text-muted: #38BDF8;
+    --glass-bg: rgba(255, 255, 255, 0.04);
+    --glass-border: rgba(56, 189, 248, 0.12);
+    --glass-highlight: rgba(125, 211, 252, 0.18);
+    --blob-1: #0369A1;
+    --blob-2: #0EA5E9;
+    --blob-3: #22D3EE;
+}
+
+/* Volcanic — dark embers and lava */
+body.theme-volcanic {
+    --bg-color-main: #0F0300;
+    --bg-color-accent: #1E0700;
+    --text-main: #FEF3C7;
+    --text-muted: #FB923C;
+    --glass-bg: rgba(255, 80, 0, 0.06);
+    --glass-border: rgba(251, 146, 60, 0.14);
+    --glass-highlight: rgba(252, 165, 90, 0.22);
+    --blob-1: #DC2626;
+    --blob-2: #EA580C;
+    --blob-3: #D97706;
+}
+
+/* Arctic — Aurora Borealis: midnight navy with electric aurora blobs */
+body.theme-arctic {
+    --bg-color-main: #010E18;
+    --bg-color-accent: #011826;
+    --text-main: #CCFBF1;
+    --text-muted: #5EEAD4;
+    --glass-bg: rgba(0, 212, 170, 0.05);
+    --glass-border: rgba(0, 230, 180, 0.13);
+    --glass-highlight: rgba(0, 255, 200, 0.20);
+    --blob-1: #059669;
+    --blob-2: #7C3AED;
+    --blob-3: #06B6D4;
+}
+
+/* Sakura — cherry blossom pink */
+body.theme-sakura {
+    --bg-color-main: #FFF0F7;
+    --bg-color-accent: #FFE4F0;
+    --text-main: #4A0525;
+    --text-muted: #BE185D;
+    --glass-bg: rgba(255, 255, 255, 0.65);
+    --glass-border: rgba(251, 207, 232, 0.80);
+    --glass-highlight: rgba(255, 255, 255, 0.95);
+    --blob-1: #FBCFE8;
+    --blob-2: #F9A8D4;
+    --blob-3: #FCA5A5;
+}
+
+/* Cyberpunk — neon cyan/magenta on near-black */
+body.theme-cyberpunk {
+    --bg-color-main: #04040F;
+    --bg-color-accent: #080820;
+    --text-main: #F0FFFE;
+    --text-muted: #22D3EE;
+    --glass-bg: rgba(6, 182, 212, 0.05);
+    --glass-border: rgba(6, 182, 212, 0.15);
+    --glass-highlight: rgba(34, 211, 238, 0.25);
+    --blob-1: #06B6D4;
+    --blob-2: #A855F7;
+    --blob-3: #EC4899;
+}
+
+/* Monochrome — pure grayscale brutalist */
+body.theme-monochrome {
+    --bg-color-main: #0A0A0A;
+    --bg-color-accent: #171717;
+    --text-main: #F5F5F5;
+    --text-muted: #A3A3A3;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-highlight: rgba(255, 255, 255, 0.15);
+    --blob-1: #262626;
+    --blob-2: #404040;
+    --blob-3: #525252;
+}
+
+/* Amethyst — luxurious deep violet and plum */
+body.theme-amethyst {
+    --bg-color-main: #1C0A26;
+    --bg-color-accent: #291136;
+    --text-main: #F9F0FF;
+    --text-muted: #D1A3FF;
+    --glass-bg: rgba(184, 98, 255, 0.05);
+    --glass-border: rgba(184, 98, 255, 0.15);
+    --glass-highlight: rgba(209, 163, 255, 0.25);
+    --blob-1: #7C3AED;
+    --blob-2: #9333EA;
+    --blob-3: #C026D3;
+}
+
+/* Autumn — rich earth, espresso and burnt orange */
+body.theme-autumn {
+    --bg-color-main: #1C110C;
+    --bg-color-accent: #291A14;
+    --text-main: #FFF1E6;
+    --text-muted: #FDBA74;
+    --glass-bg: rgba(249, 115, 22, 0.05);
+    --glass-border: rgba(249, 115, 22, 0.15);
+    --glass-highlight: rgba(253, 186, 116, 0.25);
+    --blob-1: #D97706;
+    --blob-2: #EA580C;
+    --blob-3: #9A3412;
+}
+
+/* Nebula — cosmic deep blue with magenta/cyan accents */
+body.theme-nebula {
+    --bg-color-main: #0B0E20;
+    --bg-color-accent: #11142E;
+    --text-main: #F0F4FF;
+    --text-muted: #A3B8FF;
+    --glass-bg: rgba(139, 92, 246, 0.06);
+    --glass-border: rgba(139, 92, 246, 0.18);
+    --glass-highlight: rgba(167, 139, 250, 0.3);
+    --blob-1: #8B5CF6;
+    --blob-2: #E81CFF;
+    --blob-3: #06B6D4;
+}
+/* Blossom — Soft pinkish and calm */
+body.theme-blossom {
+    --bg-color-main: #2A1521;
+    --bg-color-accent: #3A1D2D;
+    --text-main: #FFF0F5;
+    --text-muted: #FBCFE8;
+    --glass-bg: rgba(244, 114, 182, 0.05);
+    --glass-border: rgba(244, 114, 182, 0.15);
+    --glass-highlight: rgba(244, 114, 182, 0.25);
+    --blob-1: #EC4899;
+    --blob-2: #F472B6;
+    --blob-3: #BE185D;
+}
+
+/* Inferno — Deep, glowing red */
+body.theme-inferno {
+    --bg-color-main: #1A0505;
+    --bg-color-accent: #2A0808;
+    --text-main: #FFF0F0;
+    --text-muted: #FCA5A5;
+    --glass-bg: rgba(239, 68, 68, 0.05);
+    --glass-border: rgba(239, 68, 68, 0.15);
+    --glass-highlight: rgba(239, 68, 68, 0.25);
+    --blob-1: #EF4444;
+    --blob-2: #DC2626;
+    --blob-3: #991B1B;
+}
+
+/* Yozakura — Night Sakura, deep midnight blue with pale glowing pink */
+body.theme-yozakura {
+    --bg-color-main: #0B0C18;
+    --bg-color-accent: #17162A;
+    --text-main: #FFE8F0;
+    --text-muted: #FCA5A5;
+    --glass-bg: rgba(244, 143, 177, 0.05);
+    --glass-border: rgba(244, 143, 177, 0.15);
+    --glass-highlight: rgba(244, 143, 177, 0.25);
+    --blob-1: #EC4899;
+    --blob-2: #818CF8;
+    --blob-3: #F472B6;
+}
+
+/* Hanami — Twilight cherry blossom viewing, sunset purple and warm peach */
+body.theme-hanami {
+    --bg-color-main: #1C1023;
+    --bg-color-accent: #2C1635;
+    --text-main: #FFF0F0;
+    --text-muted: #FCA5A5;
+    --glass-bg: rgba(251, 113, 133, 0.05);
+    --glass-border: rgba(251, 113, 133, 0.15);
+    --glass-highlight: rgba(251, 113, 133, 0.25);
+    --blob-1: #FB7185;
+    --blob-2: #F472B6;
+    --blob-3: #C084FC;
+}
+
+/* Void — Pitch black initial state for smooth fade-in */
+body.theme-void {
+    --bg-color-main: #000000;
+    --bg-color-accent: #000000;
+    --text-main: #000000;
+    --text-muted: #000000;
+    --glass-bg: rgba(0, 0, 0, 0);
+    --glass-border: rgba(255, 255, 255, 0);
+    --glass-highlight: rgba(255, 255, 255, 0);
+    --blob-1: #000000;
+    --blob-2: #000000;
+    --blob-3: #000000;
+}
+
+body {
+    background-color: var(--bg-color-main);
+    color: var(--text-main);
+    transition: background-color 1.5s ease-in-out, color 1.5s ease-in-out;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Core Glass Component Style */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border);
+    border-top-color: var(--glass-highlight);
+    border-left-color: var(--glass-highlight);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+        box-shadow 0.4s ease,
+        border-color 0.4s ease,
+        background 0.4s ease;
+}
+
+.glass-panel:hover {
+    box-shadow: 0 16px 48px 0 rgba(0, 0, 0, 0.15);
+    background: rgba(255, 255, 255, 0.08);
+    /* slight brightness bump on hover */
+}
+
+body.theme-sakura .glass-panel:hover {
+    background: rgba(255, 255, 255, 0.85);
+}
+
+
+/* Smooth Scrolling and Scrollbar hiding */
+html {
+    scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--glass-highlight);
+}
+
+/* Ambient Blobs Animations */
+.ambient-blob {
+    position: absolute;
+    filter: blur(100px);
+    opacity: 0.6;
+    border-radius: 50%;
+    z-index: 0;
+    transition: background-color 2s ease;
+    --blob-tx: 0px;
+    --blob-ty: 0px;
+    transform: translate(var(--blob-tx), var(--blob-ty));
+    will-change: transform;
+}
+
+body.theme-sakura .ambient-blob {
+    mix-blend-mode: normal;
+    opacity: 0.7;
+}
+
+/* Blob specific sizes, positions, colors, and drift keyframes */
+.ambient-blob:nth-child(1) {
+    background-color: var(--blob-1);
+    width: clamp(260px, 50vw, 600px);
+    height: clamp(260px, 50vw, 600px);
+    top: -10%;
+    left: -10%;
+    animation: float1 25s infinite alternate cubic-bezier(0.455, 0.03, 0.515, 0.955);
+}
+
+.ambient-blob:nth-child(2) {
+    background-color: var(--blob-2);
+    width: clamp(300px, 55vw, 800px);
+    height: clamp(300px, 55vw, 800px);
+    bottom: -20%;
+    right: -10%;
+    animation: float2 30s infinite alternate-reverse cubic-bezier(0.455, 0.03, 0.515, 0.955);
+}
+
+.ambient-blob:nth-child(3) {
+    background-color: var(--blob-3);
+    width: clamp(240px, 45vw, 500px);
+    height: clamp(240px, 45vw, 500px);
+    top: 40%;
+    left: 40%;
+    animation: float3 20s infinite alternate cubic-bezier(0.455, 0.03, 0.515, 0.955);
+}
+
+/* 3D Tilt Utilities */
+.tilt-card {
+    transform-style: preserve-3d;
+    will-change: transform, box-shadow;
+    transition: box-shadow 0.4s ease, border-color 0.4s ease;
+    /* Directional shadow: driven by --tilt-x / --tilt-y CSS vars set by JS */
+    --tilt-x: 0;
+    --tilt-y: 0;
+}
+
+.tilt-card:hover {
+    z-index: 10;
+    /* Shadow shifts opposite to the tilt direction for realistic light-source */
+    box-shadow:
+        calc(var(--tilt-y) * -2px) calc(var(--tilt-x) * 2px) 20px rgba(0,0,0,0.35),
+        calc(var(--tilt-y) * -4px) calc(var(--tilt-x) * 4px) 50px rgba(0,0,0,0.25),
+        0 0 0 1px var(--glass-highlight);
+}
+
+/* Z-stratified layers inside the card — exploits preserve-3d */
+.tilt-card .card-image-layer {
+    transform: translateZ(-4px) scale(0.995);
+    transform-style: preserve-3d;
+    transition: transform 0.4s ease;
+}
+.tilt-card:hover .card-image-layer {
+    transform: translateZ(0px) scale(1);
+}
+
+.tilt-content {
+    /* At rest: flush; on hover JS sets inline transform */
+    transform: translateZ(0);
+    transition: transform 0.4s ease;
+}
+.tilt-card:hover .tilt-content {
+    transform: translateZ(40px);
+}
+
+/* Dynamic Hover Spotlight effect (Cursor tracking) */
+.glass-spotlight {
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-spotlight::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(800px circle at var(--mouse-x, 0) var(--mouse-y, 0),
+            rgba(255, 255, 255, 0.06),
+            transparent 40%);
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+body.theme-sakura .glass-spotlight::before {
+    background: radial-gradient(800px circle at var(--mouse-x, 0) var(--mouse-y, 0),
+            rgba(255, 255, 255, 0.2),
+            transparent 40%);
+}
+
+.glass-spotlight:hover::before,
+.glass-spotlight.mobile-active-tilt::before {
+    opacity: 1;
+}
+
+@keyframes shimmer {
+    100% {
+        transform: translateX(200%);
+    }
+}
+
+/* Scroll Reveal Animations */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: opacity, transform;
+}
+
+.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Text Readability Glow */
+.text-glow {
+    text-shadow: 0 0 12px rgba(0, 0, 0, 0.7), 0 2px 5px rgba(0, 0, 0, 0.9);
+}
+
+body.theme-sakura .text-glow {
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.8), 0 2px 5px rgba(255, 255, 255, 1);
+}
+
+/* Tilt & Swing Card Animation — more dramatic keyframes */
+@keyframes random-tilt {
+    0%   { transform: perspective(1200px) rotateX(3deg)  rotateY(-5deg)  translateZ(4px); }
+    20%  { transform: perspective(1200px) rotateX(-4deg) rotateY(3deg)   translateZ(-3px); }
+    40%  { transform: perspective(1200px) rotateX(5deg)  rotateY(6deg)   translateZ(8px); }
+    60%  { transform: perspective(1200px) rotateX(-3deg) rotateY(-4deg)  translateZ(2px); }
+    80%  { transform: perspective(1200px) rotateX(2deg)  rotateY(5deg)   translateZ(-4px); }
+    100% { transform: perspective(1200px) rotateX(-5deg) rotateY(-3deg)  translateZ(6px); }
+}
+.animation-random-tilt {
+    animation: random-tilt 6s ease-in-out infinite alternate;
+}
+
+/* Hero 3D parallax — driven by --hero-rx CSS var set by scroll JS */
+#hero-section {
+    --hero-rx: 0deg;
+    transform: perspective(800px) rotateX(var(--hero-rx));
+    transform-style: preserve-3d;
+    transition: transform 0.15s ease-out;
+    will-change: transform;
+}
+
+@keyframes float1 {
+    0%   { transform: translate(calc(var(--blob-tx) +   0px), calc(var(--blob-ty) +  0px)) scale(1); }
+    33%  { transform: translate(calc(var(--blob-tx) +  50px), calc(var(--blob-ty) - 50px)) scale(1.12); }
+    66%  { transform: translate(calc(var(--blob-tx) + -30px), calc(var(--blob-ty) + 40px)) scale(0.9); }
+    100% { transform: translate(calc(var(--blob-tx) +   0px), calc(var(--blob-ty) +  0px)) scale(1); }
+}
+@keyframes float2 {
+    0%   { transform: translate(calc(var(--blob-tx) +   0px), calc(var(--blob-ty) +  0px)) scale(1); }
+    33%  { transform: translate(calc(var(--blob-tx) +  60px), calc(var(--blob-ty) - 40px)) scale(1.1); }
+    66%  { transform: translate(calc(var(--blob-tx) + -40px), calc(var(--blob-ty) + 60px)) scale(0.88); }
+    100% { transform: translate(calc(var(--blob-tx) +   0px), calc(var(--blob-ty) +  0px)) scale(1); }
+}
+@keyframes float3 {
+    0%   { transform: translate(calc(var(--blob-tx) +   0px), calc(var(--blob-ty) +  0px)) scale(1); }
+    33%  { transform: translate(calc(var(--blob-tx) +  40px), calc(var(--blob-ty) - 60px)) scale(1.08); }
+    66%  { transform: translate(calc(var(--blob-tx) + -50px), calc(var(--blob-ty) + 30px)) scale(0.95); }
+    100% { transform: translate(calc(var(--blob-tx) +   0px), calc(var(--blob-ty) +  0px)) scale(1); }
+}
+
+/* Header Search Expandable Bar */
+#header-search-box {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 767px) {
+    #header-search-box {
+        background: var(--bg-color-main) !important;
+        backdrop-filter: blur(40px) !important;
+        -webkit-backdrop-filter: blur(40px) !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important;
+    }
+}
+
+/* ============================================================
+   Device Capability Guards
+   Classes are stamped on <html> before first paint by the
+   inline detection script in head.html.  All selectors are
+   html.cap-* so specificity beats component styles without !important.
+   ============================================================ */
+
+/* ── Reduced-motion: kill every animation & transition ──────── */
+html.cap-reduced-motion *,
+html.cap-reduced-motion *::before,
+html.cap-reduced-motion *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+}
+/* Keep blobs but freeze them */
+html.cap-reduced-motion .ambient-blob {
+    animation: none !important;
+}
+
+/* ── Reduced-transparency: replace glass with solid fallback ── */
+html.cap-reduced-transparency .glass-panel {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--bg-color-accent) !important;
+}
+
+/* ── No hover (touch-only devices): disable mouse-only effects  */
+html.cap-no-hover .animation-random-tilt {
+    animation: none;
+}
+html.cap-no-hover .tilt-card {
+    transform: none !important;
+    transition: none !important;
+}
+html.cap-no-hover #hero-section {
+    transform: none !important;
+}
+/* Spotlight pseudo-element is pointless without a cursor */
+html.cap-no-hover .glass-spotlight::before {
+    display: none;
+}
+
+/* ── Low CPU (≤ 2 cores): disable blobs & heavy transforms ──── */
+html.cap-low-cpu .ambient-blob {
+    animation: none;
+    opacity: 0.3;
+    filter: blur(60px);   /* cheaper than blur(100px) */
+}
+html.cap-low-cpu .animation-random-tilt {
+    animation: none;
+}
+
+/* ── Low memory (< 2 GB): drop backdrop-blur (GPU cost) ─────── */
+html.cap-low-memory .glass-panel,
+html.cap-low-memory #header-search-box {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--bg-color-accent) !important;
+}
+html.cap-low-memory .ambient-blob {
+    display: none;
+}
+
+/* ── Slow connection: no blobs (they're decorative, not critical) */
+html.cap-slow-connection .ambient-blob {
+    display: none;
+}
+
+/* ── Low battery: reduce all animation to conserve power ─────── */
+html.cap-low-battery .ambient-blob {
+    animation-duration: 60s !important; /* very slow drift */
+    opacity: 0.2 !important;
+}
+html.cap-low-battery .animation-random-tilt {
+    animation: none;
+}
+html.cap-low-battery .glass-panel {
+    backdrop-filter: blur(8px) !important; /* cheaper blur */
+    -webkit-backdrop-filter: blur(8px) !important;
+}

@@ -29,7 +29,6 @@ const ALL_THEMES = [
 
 export function initTheme() {
     applyTheme();
-    initAmbientBackground();
 }
 
 function applyTheme() {
@@ -59,17 +58,5 @@ function applyTheme() {
     body.classList.remove('theme-void', ...ALL_THEMES);
     body.classList.add(chosen);
     console.log("Current theme applied:", chosen);
-}
-
-function initAmbientBackground() {
-    const container = document.getElementById('ambient-background');
-    if (!container) return;
-
-    // Create 3 blobs for ambient background
-    for (let i = 0; i < 3; i++) {
-        const blob = document.createElement('div');
-        blob.className = 'ambient-blob';
-        container.appendChild(blob);
-    }
 }
 

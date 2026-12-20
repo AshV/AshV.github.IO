@@ -32,11 +32,16 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HUGO_VERSION: 0.128.0
+      TAILWIND_VERSION: 3.4.17
     steps:
       - name: Install Hugo CLI
         run: |
           wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
           && sudo dpkg -i ${{ runner.temp }}/hugo.deb
+      - name: Install Tailwind CSS CLI
+        run: |
+          wget -O ${{ runner.temp }}/tailwindcss https://github.com/tailwindlabs/tailwindcss/releases/download/v${TAILWIND_VERSION}/tailwindcss-linux-x64 \
+          && chmod +x ${{ runner.temp }}/tailwindcss
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -46,6 +51,8 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Install Node.js dependencies
         run: "[[ -f package-lock.json || -f npm-shrinkwrap.json ]] && npm ci || true"
+      - name: Build Tailwind CSS
+        run: ${{ runner.temp }}/tailwindcss -c tailwind.config.js -i src/css/style.css -o static/src/css/style.css --minify
       - name: Build with Hugo
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
