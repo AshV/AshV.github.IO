@@ -265,6 +265,39 @@
         "share",
         "text-sharing"
       ]
+    },
+    {
+      "destination": "https://dataverseopentools.github.io/",
+      "title": "Dataverse Open Tools",
+      "image": "https://dataverseopentools.github.io/assets/og-cover.png",
+      "aliases": [
+        "/dataverse-tools",
+        "/dataverseopentools",
+        "/dv-open-tools",
+        "/dv-tools",
+        "/dvot",
+        "/open-tools"
+      ],
+      "keywords": [
+        "advanced-find",
+        "d365",
+        "dataverse",
+        "dataverseopentools",
+        "dvot",
+        "dynamics",
+        "erd",
+        "fetchxml",
+        "flow",
+        "metadata",
+        "open-source",
+        "power-platform",
+        "security",
+        "sql",
+        "tools",
+        "web-resource",
+        "xrmtoolbox",
+        "zero-trust"
+      ]
     }
   ],
   "prefixRedirects": {
