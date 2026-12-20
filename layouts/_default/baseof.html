@@ -12,7 +12,9 @@
     <title>{{ .Title }} - {{ .Site.Title }}</title>
     <meta name="description" content="{{ $description }}">
     <link rel="canonical" href="{{ .Params.redirectUrl }}">
+    <meta name="robots" content="noindex, follow">
     <meta http-equiv="refresh" content="0; url={{ .Params.redirectUrl }}">
+    <script>window.location.replace({{ .Params.redirectUrl | jsonify | safeJS }});</script>
 
     {{- /* Open Graph for social sharing previews */ -}}
     <meta property="og:title" content="{{ .Title }}">

@@ -2,11 +2,12 @@
 <urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="https://www.w3.org/1999/xhtml">
   {{ range .Data.Pages }}
-    {{- if .Permalink -}}
+    {{- if and .Permalink (or .IsHome (eq .Kind "page")) -}}
       {{- $loc := .Permalink -}}
       {{- if isset .Params "redirecturl" -}}
         {{- $loc = .Params.redirecturl -}}
       {{- end -}}
+      {{- if hasPrefix $loc $.Site.BaseURL -}}
   <url>
     <loc>{{ $loc }}</loc>{{ if not .Lastmod.IsZero }}
     <lastmod>{{ safeHTML ( .Lastmod.Format "2006-01-02T15:04:05-07:00" ) }}</lastmod>{{ end }}{{ with .Sitemap.ChangeFreq }}
@@ -25,6 +26,7 @@
                 href="{{ .Permalink }}"
                 />{{ end }}
   </url>
+      {{- end -}}
     {{- end -}}
   {{ end }}
 </urlset>
